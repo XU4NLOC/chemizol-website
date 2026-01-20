@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
-import logo from '/src/assets/logo.png';
+import logo from '../assets/logo.png';
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -18,22 +18,45 @@ export function Navigation() {
   const productsMenu = [
     {
       title: 'Additives',
-      items: ['Engine', 'Industrial', 'Metalworking Fluids', 'Component'],
+      items: [
+        { name: 'Engine', link: '/additives/engine' },
+        { name: 'Industrial', link: '/additives/industrial' },
+        { name: 'Metalworking Fluids', link: '/additives/metalworking-fluids' },
+        { name: 'Component', link: '/additives/component' },
+      ],
       link: '/additives',
     },
     {
       title: 'Personal Care',
-      items: ['Skin Care', 'Hair Care', 'Sun Care', 'Oral Care', 'Makeup', 'Deodorant'],
+      items: [
+        { name: 'Skin Care', link: '/personal-care/skin-care' },
+        { name: 'Hair Care', link: '/personal-care/hair-care' },
+        { name: 'Sun Care', link: '/personal-care/sun-care' },
+        { name: 'Oral Care', link: '/personal-care' },
+        { name: 'Makeup', link: '/personal-care' },
+        { name: 'Deodorant', link: '/personal-care' },
+      ],
       link: '/personal-care',
     },
     {
       title: 'Coating',
-      items: ['Menu Item 1', 'Menu Item 2', 'Menu Item 3'],
+      items: [
+        { name: 'Coating 1', link: '/business-units' },
+        { name: 'Coating 2', link: '/business-units' },
+        { name: 'Coating 3', link: '/business-units' },
+        { name: 'Coating 4', link: '/business-units' },
+        { name: 'Coating 5', link: '/business-units' },
+        { name: 'Coating 6', link: '/business-units' },
+      ],
       link: '/business-units',
     },
     {
       title: 'Water treatment',
-      items: ['Menu Item 1', 'Menu Item 2', 'Menu Item 3'],
+      items: [
+        { name: 'Menu Item 1', link: '/business-units' },
+        { name: 'Menu Item 2', link: '/business-units' },
+        { name: 'Menu Item 3', link: '/business-units' },
+      ],
       link: '/business-units',
     },
   ];
@@ -56,8 +79,8 @@ export function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
-            <Link 
-              to="/about" 
+            <Link
+              to="/about"
               className="text-gray-700 hover:text-blue-600 transition-colors"
             >
               About
@@ -114,13 +137,13 @@ export function Navigation() {
                         </Link>
                         <ul className="space-y-2.5">
                           {product.items.map((item) => (
-                            <li key={item}>
-                              <a
-                                href="#"
+                            <li key={item.name}>
+                              <Link
+                                to={item.link}
                                 className="text-sm text-gray-600 hover:text-gray-900 transition-colors block"
                               >
-                                {item}
-                              </a>
+                                {item.name}
+                              </Link>
                             </li>
                           ))}
                         </ul>
@@ -159,8 +182,8 @@ export function Navigation() {
               )}
             </div>
 
-            <Link 
-              to="/oem" 
+            <Link
+              to="/oem"
               className="text-gray-700 hover:text-blue-600 transition-colors"
             >
               OEM
